@@ -3,14 +3,14 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../state/Store';
 import PublicNav, { SiteFooter, Arrow, usePageMeta } from '../components/PublicNav';
 import HeroMock from '../components/HeroMock';
-import { StoryScroll, Bento, BentoArt, Marquee } from '../components/Tour';
+import { StoryScroll, Bento, BentoArt, Marquee, AppFrame } from '../components/Tour';
 import AppDemo from '../components/AppDemo';
 import WaitlistBand from '../components/Waitlist';
 import { Globe } from '../components/Visuals';
 import { MarginNote } from '../components/Origin';
 import { FigureStrip, ProofLine, NotOurs } from '../components/Proof';
 import { FIG } from '../lib/evidence';
-import { STORYLINE, CAST } from '../lib/tourSteps';
+import { STORYLINE, CAST, ASSIGN_CLIP } from '../lib/tourSteps';
 import { savePendingJoin } from '../lib/local';
 import { HOME_FAQ as FAQ } from '../lib/faq';
 
@@ -237,6 +237,10 @@ export default function Landing() {
                 </li>
               ))}
             </ol>
+            <figure className="how-clip rv">
+              <AppFrame media={ASSIGN_CLIP} className="clip-frame" />
+              <figcaption><b>Step 02 in 12 seconds.</b> Priya gives the deck to Arjun with a date, before the call ends. He is notified, and it lands on his dashboard and the board.</figcaption>
+            </figure>
             <div className="center-link rv"><Link to="/tour" className="text-link">See each step in the product tour <Arrow /></Link></div>
 
             <div className="has-note week-wrap">

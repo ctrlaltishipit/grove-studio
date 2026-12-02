@@ -16,7 +16,7 @@ export function AppFrame({ media, label = 'app.grovestudio.io', className = '', 
         <span className="hm-dots"><i /><i /><i /></span>
         <span className="app-frame-url">{label}</span>
       </div>
-      <div className="app-frame-body">
+      <div className="app-frame-body" style={media.ratio ? { aspectRatio: media.ratio } : undefined}>
         <Media {...media} />
         {children}
       </div>
