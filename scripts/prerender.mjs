@@ -42,9 +42,11 @@ const ROUTES = [
     description: 'GroveStudio is a collaborative workspace for teams. Write meeting notes together, turn them into summaries, slides and audio, assign tasks on a Kanban board, and track everything from one dashboard.',
     ld: [ORG, APP, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'GroveStudio', url: SITE, publisher: { '@id': `${SITE}/#org` } }, faqLd(HOME_FAQ)],
     body: `<h1>Meeting notes that turn into finished work.</h1>
-<p>Write notes together in real time. When text is not enough, turn them into a summary, a mind map, slides or audio. Assign the tasks before the call ends, review them on a board, and follow up from one dashboard with check-ins and notifications.</p>
-<h2>The meeting ends. The work never starts.</h2><p>Notes go nowhere, nobody owns the next step, deadlines pass quietly, and people who missed the meeting lose the context. GroveStudio keeps one live note, gives every decision an owner, checks in before deadlines, and lets everyone catch up in the format they like.</p>
-<h2>A week with GroveStudio: one meeting, followed all the way to done</h2><ol>${STORYLINE.map((s) => `<li><h3>${esc(s.when)}: ${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol>
+<p>Write notes together in real time, or paste in your meeting transcript. Give each decision an owner and a date before the call ends, catch up in the format you like, and follow up from one dashboard.</p>
+<h2>Every meeting leaves two jobs that nobody owns.</h2><p>Saying who will do it and by when, while everyone is still on the call. And checking on it afterwards. Both feel a little awkward, so they get skipped, or they land on the person who runs the call. GroveStudio lets your team put one name and one date on every decision before the call ends.</p>
+<h2>What GroveStudio does: give every decision from your meeting one name and one date, before the call ends.</h2><p>GroveStudio is one shared space for your meeting notes and the work that comes out of them. Your team writes the notes together during the call, turns each decision into a task with an owner and a due date, and follows it from one dashboard. Anyone who missed the call catches up in the format they like.</p>
+<h2>From the call to done, in four steps</h2><ol><li>Write it together</li><li>Assign it before you hang up</li><li>Follow it without chasing</li><li>Catch up anyone who missed it</li></ol>
+<h2>Follow one meeting through a week</h2><ol>${STORYLINE.map((s) => `<li><h3>${esc(s.when)}: ${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol>
 <h2>Built for teams that collaborate every day, from anywhere</h2><p>Roles for every person, private spaces, version history and answers that cite their source note, for teams in different cities and time zones.</p>
 <h2>GroveStudio in short</h2>${faqHtml(HOME_FAQ)}`,
   },
@@ -65,8 +67,8 @@ const ROUTES = [
     ld: [ORG, APP, crumbs('Features', '/features'), faqLd(FEATURES_FAQ), ...filmLd()],
     body: `<h1>Notes, Studio and board. One place.</h1><p>Write it together. See it your way. Get it done.</p>
 <h2>Write together</h2><p>Live co-writing, named cursors, dictation, version history, line comments and mentions.</p>
-<h2>The Studio</h2><p>Ask with sources, summaries, slide decks, mind maps, infographics and audio overviews made from your notes.</p>
-<h2>Make work move</h2><p>A Kanban board, tasks from notes with owners and dates, check-ins, notifications, roles and note locks.</p>
+<h2>The Studio</h2><p>Ask with sources, transcripts read with your notes, summaries, slide decks, mind maps, infographics and audio overviews made from your notes.</p>
+<h2>Make work move</h2><p>A Kanban board, tasks from notes with owners and dates, check-ins on work in progress, notifications, roles and note locks.</p>
 <h2>Share in seconds</h2><p>Six-character codes, email invites, emailing a note, private spaces and a sample space.</p>
 <h2>Frequently asked</h2>${faqHtml(FEATURES_FAQ)}`,
   },

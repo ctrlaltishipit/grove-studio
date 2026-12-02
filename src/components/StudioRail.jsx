@@ -760,13 +760,8 @@ function AudioTool() {
       {useSpeech
         ? (speechSupported()
           ? <SpeechAudioPlayer key={d.title} data={d} />
-          : <div className="setup-callout" style={{ fontSize: 12 }}>Gemini TTS quota is used up and this browser can't voice text. The transcript is below.</div>)
+          : <div className="setup-callout" style={{ fontSize: 12 }}>This browser can't read it aloud this time. The transcript is below.</div>)
         : <AudioPlayer key={(d.audioUrl ?? d.audioBase64 ?? d.wavBase64).slice(0, 32)} data={d} />}
-      {useSpeech && d.ttsFailed && (
-        <div style={{ fontSize: 11.5, color: 'var(--faint)' }}>
-          Voiced free by your browser (Gemini's TTS quota is used up). It'll use the higher-quality Gemini voice again once quota resets.
-        </div>
-      )}
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {hasFile && <button className="btn btn-xs" onClick={downloadAudio}>↓ Download</button>}
         {hasFile && <button className="btn btn-xs" onClick={() => setShowScript((v) => !v)}>{showScript ? 'Hide transcript' : 'Transcript'}</button>}
@@ -989,8 +984,8 @@ function VideoTool() {
       {d.quotaHit && (
         <div style={{ fontSize: 11.5, color: 'var(--faint)' }}>
           {d.voiced === 0
-            ? 'Narrated free by your browser (Gemini TTS quota is used up).'
-            : `Gemini voiced ${d.voiced} of ${d.slides.length} slides; your browser narrates the rest for free.`}
+            ? 'Your browser narrates this deck this time.'
+            : `${d.voiced} of ${d.slides.length} slides have a recorded voice. Your browser narrates the rest.`}
         </div>
       )}
       {fs && <FullscreenDeck data={d} onClose={() => setFs(false)} />}
@@ -1109,8 +1104,8 @@ export default function StudioRail() {
   }
 
   const scopeHint = context?.spaceId
-    ? 'Click the circles on note cards to narrow the scope.'
-    : 'Click the circles on space cards to narrow the scope.';
+    ? 'Tick the notes you want the Studio to read. If you tick none, it reads every note in this space. Nothing is sent until you press a button.'
+    : 'Tick the spaces you want the Studio to read. If you tick none, it reads every space on your dashboard. Nothing is sent until you press a button.';
 
   return (
     <aside className="studio">
@@ -1143,7 +1138,7 @@ export default function StudioRail() {
       <div className="studio-body">
         {health === null && (
           <div className="setup-callout" style={{ fontSize: 12.5 }}>
-            The studio server isn't reachable. Run <code>npm run dev</code> (it starts the app AND the studio sidecar) and reload.
+            The Studio isn't available right now. Please try again later.
           </div>
         )}
         {health && tool === 'ask' && <AskTool />}

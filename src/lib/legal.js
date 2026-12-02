@@ -8,7 +8,7 @@
 // OWNER TO CONFIRM before relying on these pages: the legal name of the
 // business, a contact email, and the governing law (see CONTACT below).
 
-export const UPDATED = '26 November 2026';
+export const UPDATED = '2 December 2026';
 
 // How people reach us. No dedicated address exists yet, so the pages point
 // to replying to any GroveStudio email. Set CONTACT_EMAIL to a real inbox.
@@ -56,13 +56,13 @@ export const PRIVACY = {
     {
       id: 'ai', h: 'The Studio and AI providers',
       p: [
-        'Studio tools only run when you use them, and only on the notes in the scope you pick. Those notes are sent to the provider below, which returns the output. The output is saved in your space so others in the space can see it.',
+        'Studio tools only run when you press a button, and only on the notes in the scope you pick. If you pick none, the scope is every note in the space you have open, or every space on your dashboard. A note brief runs only when you press Get a brief, on that one note. Those notes are sent to the provider below, which returns the output. The output is saved in your space so others in the space can see it.',
       ],
       list: [
         ['Google Gemini', 'Summaries, note briefs, mind maps, audio overviews, and the voice narration for slide decks.'],
         ['Anthropic Claude', 'Answers to questions (Ask), infographics, and the writing of slide decks.'],
       ],
-      p2: ['Each provider handles that data under its own API terms and privacy policy. Studio answers come only from your notes, but AI can still make mistakes, so check anything important.'],
+      p2: ['Each provider handles that data under its own API terms and privacy policy. Studio answers come only from your notes, but AI can still make mistakes, so check anything important.', 'Dictation uses your browser’s own speech recognition. In some browsers, such as Chrome, your voice is sent to the browser maker’s speech service to turn it into text. GroveStudio does not receive or keep the audio, and it does not record your calls.'],
     },
     {
       id: 'share', h: 'Who can see your work',

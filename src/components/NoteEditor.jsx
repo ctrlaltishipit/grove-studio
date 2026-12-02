@@ -16,37 +16,53 @@ import { STATUS_LABEL, statusStyle } from './TaskBits';
 // unchanged note never re-spends tokens. Session-local by design.
 const briefCache = new Map();
 
+// A one-line brief of the open note, made only when someone asks for it:
+// opening a note never sends it anywhere (F12).
 function NoteBrief({ note }) {
-  const [state, setState] = useState(null); // null | 'busy' | {summary}
+  const body = (note.body ?? '').trim();
+  const key = `${note.id}|${note.updated_at}`;
+  const cachedFor = () => [...briefCache.entries()].find(([k]) => k.startsWith(note.id + '|')) ?? null;
+  const [state, setState] = useState(null); // null | 'busy' | 'error' | {summary}
+  const [briefKey, setBriefKey] = useState(null);
+
+  // Show a brief already made this session for this note, fresh or not.
   useEffect(() => {
-    // Generated ONCE per entry into the note — never while typing.
-    const body = (note.body ?? '').trim();
-    if (body.length < 60) { setState(null); return undefined; }
-    const key = `${note.id}|${note.updated_at}`;
-    const hit = [...briefCache.entries()].find(([k]) => k === key)?.[1]
-      ?? briefCache.get(key);
-    if (hit) { setState(hit); return undefined; }
-    let alive = true;
-    setState('busy');
-    genNoteBrief(note.id)
-      .then((r) => {
-        // Keep only the freshest brief per note id.
-        for (const k of briefCache.keys()) if (k.startsWith(note.id + '|')) briefCache.delete(k);
-        briefCache.set(key, r);
-        if (alive) setState(r);
-      })
-      .catch(() => { if (alive) setState(null); });
-    return () => { alive = false; };
+    const hit = cachedFor();
+    setState(hit ? hit[1] : null);
+    setBriefKey(hit ? hit[0] : null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [note.id]);
 
-  if (!state) return null;
+  if (body.length < 60) return null;
+
+  const ask = () => {
+    setState('busy');
+    genNoteBrief(note.id)
+      .then((r) => {
+        for (const k of briefCache.keys()) if (k.startsWith(note.id + '|')) briefCache.delete(k);
+        briefCache.set(key, r);
+        setState(r);
+        setBriefKey(key);
+      })
+      .catch(() => setState('error'));
+  };
+
+  const stale = state && typeof state === 'object' && briefKey !== key;
+  if (!state || state === 'error') {
+    return (
+      <div className="note-brief note-brief-ask">
+        <button className="link-btn" onClick={ask}><SparkIcon size={10} /> Get a brief</button>
+        <span className="note-brief-fine">{state === 'error' ? 'Couldn’t get a brief this time. Try again.' : 'Sends this note to the AI model.'}</span>
+      </div>
+    );
+  }
   return (
     <div className="note-brief">
       <span className="spark"><SparkIcon size={10} /></span>
       {state === 'busy'
-        ? <span style={{ animation: 'pulse 1.6s ease-in-out infinite' }}>summarising…</span>
+        ? <span style={{ animation: 'pulse 1.6s ease-in-out infinite' }}>Getting a brief…</span>
         : <span>{state.summary}</span>}
+      {stale && <button className="link-btn note-brief-refresh" onClick={ask}>Refresh brief</button>}
     </div>
   );
 }
@@ -351,7 +367,7 @@ function Thread({ note, space, meUserId, meName, meAvatar, live, remoteComment, 
           </div>
           <div className="composer-hint" style={{ paddingLeft: 2 }}>
             {dict.listening
-              ? `Recording · ${String(Math.floor(dict.seconds / 60)).padStart(2, '0')}:${String(dict.seconds % 60).padStart(2, '0')}. Your words land in the box, then you press send`
+              ? `Dictating · ${String(Math.floor(dict.seconds / 60)).padStart(2, '0')}:${String(dict.seconds % 60).padStart(2, '0')}. Your words land in the box, then you press send`
               : dict.micError
                 ? 'The microphone was blocked. Allow it in the browser and try again.'
                 : 'Enter sends · Shift+Enter for a new line · @ mentions a teammate'}
@@ -515,6 +531,15 @@ export default function NoteEditor({
 
   // ---- @mentions typed into the note body ----
   const bodyPicker = useMentionPicker(bodyRef, body, (t) => onTypeRef.current({ body: t }), members);
+
+  // Assign: the selected line, if any, becomes the task title (F11). A
+  // textarea keeps its selection after the button takes focus.
+  const assignFromNote = () => {
+    const el = bodyRef.current;
+    const picked = el && el.selectionEnd > el.selectionStart ? el.value.slice(el.selectionStart, el.selectionEnd) : '';
+    const line = picked.split('\n').map((t) => t.trim()).find(Boolean) ?? '';
+    onAssignNew?.(line.slice(0, 300));
+  };
   const onTypeRef = useRef(() => {});
 
   const notifyBodyMentions = useCallback(() => {
@@ -687,7 +712,7 @@ export default function NoteEditor({
           {dictationSupported && !blocked && (
             bodyDict.listening ? (
               <span className="recording-pill">
-                <span className="mono">Recording · {String(Math.floor(bodyDict.seconds / 60)).padStart(2, '0')}:{String(bodyDict.seconds % 60).padStart(2, '0')}</span>
+                <span className="mono">Dictating · {String(Math.floor(bodyDict.seconds / 60)).padStart(2, '0')}:{String(bodyDict.seconds % 60).padStart(2, '0')}</span>
                 <button className="btn btn-xs" onClick={bodyDict.stop}>Stop</button>
               </span>
             ) : (
@@ -709,7 +734,7 @@ export default function NoteEditor({
             <button className="btn btn-sm" onClick={onShare}>Share</button>
           )}
           {canAssign && (
-            <button className="btn btn-sm" onClick={onAssignNew} title="Turn this note into an assigned task">
+            <button className="btn btn-sm" onMouseDown={(e) => e.preventDefault()} onClick={assignFromNote} title="Select a line first to use it as the task title">
               <svg width="12" height="12" viewBox="0 0 14 14" style={{ marginRight: 1 }}>
                 <circle cx="7" cy="4.2" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
                 <path d="M2.5 12 a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -789,7 +814,7 @@ export default function NoteEditor({
           <div className="note-tasks-head">
             <b>Tasks from this note</b>
             <span className="n">{noteTasks.length}</span>
-            <button className="btn btn-xs" style={{ marginLeft: 'auto' }} onClick={onAssignNew}>+ Assign a task</button>
+            <button className="btn btn-xs" style={{ marginLeft: 'auto' }} onMouseDown={(e) => e.preventDefault()} onClick={assignFromNote}>+ Assign a task</button>
           </div>
           {noteTasks.map((t) => {
             const a = membersByUser.get(t.assignee_user);

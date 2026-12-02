@@ -1216,3 +1216,30 @@
   0% { transform: translate(240px, 200px); } 35% { transform: translate(120px, 200px); }
   65% { transform: translate(280px, 176px); } 100% { transform: translate(240px, 200px); }
 }
+
+/* Note brief, made only on request (F12). */
+.note-brief-ask { background: transparent; border-style: dashed; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; }
+.note-brief-ask .link-btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--acc-deep); }
+.note-brief-fine { font-size: 12px; color: var(--faint); }
+.note-brief-refresh { margin-left: auto; flex: none; font-size: 12px; font-weight: 700; color: var(--acc-deep); }
+
+/* Guest notice before inviting a team (F10). */
+.guest-notice { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--amber-soft); border: 1px solid color-mix(in oklab, var(--amber) 30%, transparent); }
+.guest-notice p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.guest-notice .fine { font-size: 12px; color: var(--muted); }
+
+/* Dashboard welcome card (A1). */
+.welcome-card { margin: 4px 0 22px; padding: 20px 22px; border-radius: 16px; background: linear-gradient(160deg, color-mix(in oklab, var(--acc-soft) 70%, var(--surface)), var(--surface)); border: 1px solid color-mix(in oklab, var(--acc) 22%, var(--border)); box-shadow: var(--shadow); }
+.welcome-card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.welcome-card p { margin: 0; max-width: 70ch; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.welcome-steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: w; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.welcome-steps li { counter-increment: w; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.welcome-steps li::before { content: counter(w); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--acc); color: var(--acc-ink); font-size: 12px; font-weight: 800; }
+.welcome-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.welcome-dismiss { margin-left: auto; font-size: 13px; }
+@media (max-width: 640px) {
+  .welcome-steps { grid-template-columns: minmax(0, 1fr); }
+  .welcome-dismiss { margin-left: 0; }
+}
+.board-empty { margin: 0 0 12px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 14px; }
+.owner-ask { margin: 0; font-size: 12.5px; color: var(--muted); }

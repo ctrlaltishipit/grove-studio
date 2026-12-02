@@ -21,6 +21,10 @@ export function dismissCheckin(taskId) {
   write('gs:checkin:' + taskId, new Date().toISOString().slice(0, 10));
 }
 
+// The dashboard's welcome card, until it is dismissed (A1).
+export function welcomeSeen() { return read('gs:welcome-seen') === '1'; }
+export function markWelcomeSeen() { write('gs:welcome-seen', '1'); }
+
 export function loadGuestName() { return read('gs:guest-name') ?? ''; }
 export function saveGuestName(n) { write('gs:guest-name', n); }
 

@@ -3,6 +3,7 @@ import { Modal, Avatar } from './ui';
 import { useAuth, useData, useToast, useStudio } from '../state/Store';
 import { updateTask, createTask, notify, shareNoteToSpace, inviteByEmail, shareNotesByEmail, setMemberRole, features } from '../lib/api';
 import { ROLE_LABEL } from '../lib/collab';
+import { GuestNotice } from './Modals';
 import { fmtDue, isoDateInDays } from '../lib/fmt';
 
 // Compose the toast for an invite result — shared by both share modals.
@@ -128,13 +129,14 @@ export function ShareSpaceModal({ space, members, note, meUserId, onClose, onCha
   const studio = useStudio();
   const pickedNotes = notes.filter((n) => studio.selNotes.has(n.id));
   const iAmOwner = members.some((m) => m.userId === meUserId && m.role === 'owner');
+  const { user } = useAuth();
   const changeRole = async (m, role) => {
     try {
       await setMemberRole(space.id, m.userId, role);
       onChanged?.();
       toast(`${m.name} can now ${role === 'viewer' ? 'only view' : 'edit'}`, role === 'viewer' ? 'They read notes and comment, but cannot change notes' : 'They can write and co-edit shared notes', 'ok');
     } catch (e) {
-      toast('Could not change the role', features.collab === false ? 'Roles switch on once sql/07_collab.sql is applied.' : e.message, 'warn');
+      toast('Could not change the role', features.collab === false ? "This part isn't available right now. Please try again later." : e.message, 'warn');
     }
   };
   const isNoteShare = !!note;
@@ -177,6 +179,8 @@ export function ShareSpaceModal({ space, members, note, meUserId, onClose, onCha
         {pickedNotes.length > 0
           ? <ShareNotesRow projectId={space.id} picked={pickedNotes} />
           : <div className="fine">To email specific notes, open the Studio and tick the circles on the notes first.</div>}
+
+        {user?.is_anonymous && <GuestNotice admin={iAmOwner} />}
 
         <div>
           <div className="studio-label" style={{ marginBottom: 6 }}>Join code</div>
@@ -347,8 +351,13 @@ export function NewTaskModal({ space, members, notes, status, presetNoteId, pres
           </select>
         )}
         <div>
-          <div className="studio-label" style={{ marginBottom: 6 }}>Owner</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <div className="studio-label" style={{ marginBottom: 2 }}>Owner</div>
+          <div className="fine owner-ask">
+            {assignee
+              ? `Ask them while they’re still on the call: “${(assignee.name || '').split(' ')[0]}, by ${due ? new Date(due + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long' }) : 'when'}?”`
+              : 'Pick who will do it, and ask them while they’re still on the call.'}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 6 }}>
             {members.map((m) => (
               <button key={m.memberId}
                 className={'assign-row' + (assignee?.memberId === m.memberId ? ' current' : '')}

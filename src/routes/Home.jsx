@@ -10,7 +10,7 @@ import { TaskRow, CheckinBanner, pickCheckinTask, NEXT_STATUS } from '../compone
 import { SelectToggle } from '../components/NotesList';
 import { DEMO_MEMBERS, DEMO_NOTES, DEMO_SPACE_ID } from '../lib/demoData';
 import { useDemoLoop, setDemoTaskStatus, markDemoNotifsRead } from '../lib/demoLoop';
-import { loadPendingJoin, clearPendingJoin } from '../lib/local';
+import { loadPendingJoin, clearPendingJoin, welcomeSeen, markWelcomeSeen } from '../lib/local';
 
 const FILTERS = ['All', 'Open', 'Done'];
 
@@ -24,6 +24,8 @@ export default function Home() {
   const [profiles, setProfiles] = useState(new Map());
   const [noteTitles, setNoteTitles] = useState(new Map());
   const [membersBySpace, setMembersBySpace] = useState(new Map());
+  const [showWelcome, setShowWelcome] = useState(() => !welcomeSeen());
+  const closeWelcome = () => { markWelcomeSeen(); setShowWelcome(false); };
 
   // Fresh numbers whenever the dashboard comes into view.
   useEffect(() => { refreshAll(); }, [refreshAll]);
@@ -141,6 +143,25 @@ export default function Home() {
           </div>
         )}
 
+        {showWelcome && (
+          <section className="welcome-card" aria-labelledby="welcome-h">
+            <div className="welcome-copy">
+              <h2 id="welcome-h">Every meeting leaves two jobs behind.</h2>
+              <p>Someone has to say who will do each thing and by when, while everyone is still on the call. Someone has to check on it afterwards. It’s usually the same person every week, and whoever missed the call finds out last. Here, each decision gets one name and one date before the call ends.</p>
+              <ol className="welcome-steps">
+                <li>Write the notes together during the call.</li>
+                <li>Select a decision and press Assign.</li>
+                <li>Follow it from your dashboard.</li>
+              </ol>
+              <div className="welcome-acts">
+                <button className="btn btn-primary" onClick={() => { closeWelcome(); nav(`/app/s/${(spaces.find((s) => s.sample || s.id === DEMO_SPACE_ID) ?? { id: DEMO_SPACE_ID }).id}`); }}>Open the sample space</button>
+                <button className="btn" onClick={() => { closeWelcome(); openModal('new'); }}>Start a space</button>
+                <button className="btn-ghost welcome-dismiss" onClick={closeWelcome}>Got it</button>
+              </div>
+            </div>
+          </section>
+        )}
+
         <div className="section">
           <div className="section-head">
             <h2>Assigned to you</h2>
@@ -175,7 +196,7 @@ export default function Home() {
               ))}
               {!shownTasks.length && !shownDemo.length && (
                 <div className="empty-note">
-                  Nothing here yet. Tasks assigned to you show up in this list straight away.
+                  Nothing is yours yet. When someone presses Assign in a meeting note, the task lands here with its date and the note it came from.
                 </div>
               )}
             </div>

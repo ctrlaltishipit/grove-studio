@@ -210,7 +210,7 @@ function LiveSpace() {
               onDeleted={() => removeNote(openNote)}
               onChanged={refresh}
               onShare={() => setModal({ name: 'share', note: openNote })}
-              onAssignNew={() => setModal({ name: 'newtask', status: 'todo', noteId: openNote.id, title: openNote.title })}
+              onAssignNew={(picked) => setModal({ name: 'newtask', status: 'todo', noteId: openNote.id, title: picked || openNote.title })}
               onReassign={(t) => setModal({ name: 'assign', task: t })}
             />
           )}
