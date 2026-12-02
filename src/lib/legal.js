@@ -6,7 +6,7 @@
 // app changes (a new AI provider, analytics, payments), update this file.
 //
 // Business name and contact email confirmed by the owner, 2 December 2026.
-// OWNER TO CONFIRM: the governing law.
+// Governing law (India) confirmed by the owner, 2 December 2026.
 
 export const UPDATED = '2 December 2026';
 
@@ -212,6 +212,10 @@ export const TERMS = {
     {
       id: 'liability', h: 'Limits on our liability',
       p: ['To the extent the law allows, we are not liable for indirect or consequential losses, such as lost profits, lost data or lost business, and our total liability for any claim about GroveStudio is limited to the amount you paid us in the 12 months before the claim (which is zero while the service is free). Nothing in these terms limits liability that cannot be limited by law, or your rights as a consumer.'],
+    },
+    {
+      id: 'law', h: 'Governing law',
+      p: ['These terms are governed by the laws of India, and the courts of India will deal with any dispute about them or about GroveStudio. If you use GroveStudio as a consumer, this does not take away any protection you have under the laws of the country where you live.'],
     },
     {
       id: 'changes', h: 'Changes to these terms',
