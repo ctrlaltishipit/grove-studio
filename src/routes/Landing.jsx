@@ -14,15 +14,38 @@ import { STORYLINE, CAST } from '../lib/tourSteps';
 import { savePendingJoin } from '../lib/local';
 import { HOME_FAQ as FAQ } from '../lib/faq';
 
-// WHAT: six cards, each a value the app delivers today (07, section 2).
-const WHAT = [
-  ['A name and a date before anyone hangs up', 'Press Assign on the note, pick the owner and the date, and they’re told while they’re still on the call.'],
-  ['Your transcript and your notes, read together', 'Paste the transcript from your meeting app into a note. The Studio reads it with your team’s notes and lists the next steps, each ready to assign.'],
-  ['Everything that’s yours, and a quiet way to say you’re stuck', 'One dashboard for everything assigned to you. While a task is in progress, I’m blocked tells the person who gave it to you, and nobody else.'],
-  ['Friday’s “any update?” answered from the board', 'Every card shows its owner, its date and where it stands. A task made from a note opens that note in one click.'],
-  ['Missed the call? Catch up your way', 'A summary, mind map, slide deck, infographic or two-host audio overview from the notes you pick, and answers that show the note they came from.'],
-  ['Try it alone, then bring your team in', 'Start free with Google or as a guest, look around a sample space, then read out a six-character code and your team is in.'],
+// Features: three blocks, each with a small preview that reads at a glance.
+const FEATURES = [
+  { id: 'spaces', title: 'Private & shared spaces', body: 'A space is one project and holds its notes. Private spaces are for you alone. In a shared space everyone writes in the same note and sees it update as teammates type.' },
+  { id: 'board', title: 'A board that assigns', body: 'Every shared space has a board. Assign a task or reassign it in one step, and its owner is notified straight away with the note link, what needs doing and the deadline.' },
+  { id: 'studio', title: 'A studio that follows up', body: 'Summaries, audio overviews, slide decks, mind maps and infographics from the notes you pick. While a task is in progress, its owner gets a check-in: On track, I’m blocked or Mark done.' },
 ];
+const STUDIO_OUTPUTS = ['Summary', 'Audio overview', 'Slide deck', 'Mind map', 'Infographic', 'Check-ins'];
+
+function FeaturePreview({ kind }) {
+  if (kind === 'spaces') {
+    return (
+      <div className="fp fp-spaces" role="img" aria-label="Join code PRAMSK, with three people editing the same note live">
+        <span className="code-pill">PRAMSK</span>
+        <span className="fp-live"><i className="live-dot" />3 people editing live</span>
+        <span className="fp-kinds"><b>Shared</b><b className="muted">Private · only you</b></span>
+      </div>
+    );
+  }
+  if (kind === 'board') {
+    return (
+      <div className="fp fp-board" role="img" aria-label="Task assigned: Arjun is notified, due Friday">
+        <span className="fp-task">Send the updated deck</span>
+        <span className="fp-flow"><b>Task assigned</b><i aria-hidden="true">→</i><b>Arjun notified</b><em>due Fri</em></span>
+      </div>
+    );
+  }
+  return (
+    <ul className="fp fp-studio" aria-label="What the Studio makes">
+      {STUDIO_OUTPUTS.map((o) => <li key={o}>{o}</li>)}
+    </ul>
+  );
+}
 
 // HOW: four steps from the call to done (07, section 3).
 const HOW_STEPS = [
@@ -62,8 +85,8 @@ export default function Landing() {
   const nav = useNavigate();
   const { user } = useAuth();
   usePageMeta(
-    'GroveStudio: team meeting notes, tasks and follow-ups in one place',
-    'GroveStudio is a collaborative workspace for teams. Write meeting notes together, turn them into summaries, slides and audio, assign tasks on a Kanban board, and track everything from one dashboard.'
+    'GroveStudio: collaborative meeting notes that turn into tasks',
+    'Write meeting notes together in shared or private workspaces, turn decisions into tasks with owners and deadlines, and get summaries and mind maps. Nothing to install.'
   );
   const enter = () => nav(user ? '/app' : '/signin');
 
@@ -94,17 +117,17 @@ export default function Landing() {
           <div className="hx-bg" aria-hidden="true"><i className="o1" /><i className="o2" /><i className="o3" /></div>
           <div className="wrap hx-grid">
             <div className="hx-copy">
-              <p className="hx-pill enter" style={{ '--d': 0 }}><span className="sprout-dot" />Free in early access · For teams that meet every day</p>
-              <h1 className="enter" style={{ '--d': 1 }}>Meeting notes that turn into <span className="hx-glow">finished work.</span></h1>
+              <p className="hx-pill enter" style={{ '--d': 0 }}><span className="sprout-dot" />notes → tasks → done</p>
+              <h1 className="enter" style={{ '--d': 1 }}>Notes that don’t stop at <span className="hx-glow">being notes.</span></h1>
               <p className="hx-sub enter" style={{ '--d': 2 }}>
-                Write notes together in real time, or paste in your meeting transcript. Give each decision an owner and a date
-                before the call ends, catch up in the format you like, and follow up from one dashboard.
+                Write together in live shared spaces, or keep private spaces only you can see. Get a summary of the meeting,
+                surface the next steps, assign each task to the right person with a deadline, and check in while the work is in progress.
               </p>
               <div className="enter" style={{ '--d': 3 }}>
                 {!joining ? (
                   <div className="hero-actions">
-                    <button className="s-btn s-btn-lg hx-primary" onClick={enter}>Start a space free <Arrow /></button>
-                    <a className="s-btn s-btn-lg hx-ghost" href="#preview">Try the live preview</a>
+                    <button className="s-btn s-btn-lg hx-primary" onClick={enter}>Start a space <Arrow /></button>
+                    <button className="s-btn s-btn-lg hx-ghost" onClick={() => setJoining(true)}>Join with a code</button>
                   </div>
                 ) : (
                   <form className="hero-join" onSubmit={(e) => { e.preventDefault(); joinWithCode(); }}>
@@ -118,11 +141,15 @@ export default function Landing() {
                 )}
               </div>
               <ul className="hx-trust enter" style={{ '--d': 4 }}>
-                <li>Works in any browser</li><li>Nothing to install</li>
-                <li>{joining ? 'Try SAMPLE to look around' : <>Have a code? <button className="link-btn" onClick={() => setJoining(true)}>Join a space</button></>}</li>
+                <li>Six-character codes</li><li>Nothing to install</li><li>Private stays private</li>
+              </ul>
+              {joining && <p className="hx-hint">No code yet? Type SAMPLE to look around.</p>}
+              <ul className="hx-proof enter" style={{ '--d': 5 }} aria-label="GroveStudio, live">
+                <li><span className="code-pill">PRAMSK</span><i className="live-dot" aria-hidden="true" />3 people editing live</li>
+                <li><b>Task assigned</b><span aria-hidden="true">→</span><b>Arjun notified</b><em>due Fri</em></li>
               </ul>
             </div>
-            <div className="hx-visual enter" style={{ '--d': 2 }}>
+            <div className="hx-visual enter" style={{ '--d': 2 }} role="img" aria-label="A shared GroveStudio note with three people writing, a line picked out and assigned to Arjun, the task on the board, and his check-in answered On track">
               <div className="hx-halo" aria-hidden="true" />
               <div className="hx-mock"><HeroMock /></div>
               {CHIPS.map((c) => (
@@ -138,24 +165,12 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* The preview overlaps the hero's lower edge. */}
-        <section className="pull-up" id="preview" aria-labelledby="preview-h">
-          <div className="wrap">
-            <div className="glass-head rv">
-              <p className="eyebrow">Try it before you sign in</p>
-              <h2 id="preview-h">This is the app, working. Click in.</h2>
-              <p className="lead">Watch someone sign in, write with a teammate, assign a task, use the Studio and clear the board. Or take over and try it yourself.</p>
-            </div>
-            <div className="rv"><AppDemo /></div>
-          </div>
-        </section>
-
-        <section className="band tint-band" aria-labelledby="problem-h">
+        <section className="band tint-band" id="why" aria-labelledby="problem-h">
           <div className="wrap has-note">
             <MarginNote id="problem" side="left" tilt={-2} />
             <div className="sec-head center rv">
-              <p className="eyebrow">The problem</p>
-              <h2 id="problem-h">Every meeting leaves two jobs that nobody owns.</h2>
+              <h2 id="problem-h">Why GroveStudio</h2>
+              <p className="why-sub">Every meeting leaves two jobs that nobody owns.</p>
               <p className="lead">Saying who will do it and by when, while everyone is still on the call. And checking on it afterwards. Both feel a little awkward, so they get skipped, or they land on the person who runs the call.</p>
             </div>
             <div className="why-moment rv">
@@ -177,22 +192,33 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="band what-band" id="what" aria-labelledby="what-h">
+        <section className="band what-band" id="features" aria-labelledby="features-h">
           <div className="wrap">
             <div className="sec-head center rv">
-              <p className="eyebrow">What GroveStudio does</p>
-              <h2 id="what-h">Give every decision from your meeting one name and one date, before the call ends.</h2>
-              <p className="lead">GroveStudio is one shared space for your meeting notes and the work that comes out of them. Your team writes the notes together during the call, turns each decision into a task with an owner and a due date, and follows it from one dashboard. Anyone who missed the call catches up in the format they like.</p>
+              <h2 id="features-h">Features</h2>
+              <p className="lead" style={{ marginInline: 'auto' }}>Give every decision from your meeting one name and one date, before the call ends.</p>
             </div>
-            <ol className="what-grid">
-              {WHAT.map(([t, d], i) => (
-                <li key={t} className="what-card rv" style={{ '--rv': i % 3 }}>
-                  <span className="what-n" aria-hidden="true">0{i + 1}</span>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </li>
+            <div className="feat-grid">
+              {FEATURES.map((f, i) => (
+                <article key={f.id} className="feat-card rv" style={{ '--rv': i }} aria-labelledby={`feat-${f.id}`}>
+                  <FeaturePreview kind={f.id} />
+                  <h3 id={`feat-${f.id}`}>{f.title}</h3>
+                  <p>{f.body}</p>
+                </article>
               ))}
-            </ol>
+            </div>
+            <div className="center-link rv"><Link to="/features" className="text-link">See every feature <Arrow /></Link></div>
+          </div>
+        </section>
+
+        <section className="pull-up preview-band" id="preview" aria-labelledby="preview-h">
+          <div className="wrap">
+            <div className="glass-head rv">
+              <p className="eyebrow">Try it before you sign in</p>
+              <h2 id="preview-h">This is the app, working. Click in.</h2>
+              <p className="lead">Watch someone sign in, write with a teammate, assign a task, use the Studio and clear the board. Or take over and try it yourself.</p>
+            </div>
+            <div className="rv"><AppDemo /></div>
           </div>
         </section>
 
