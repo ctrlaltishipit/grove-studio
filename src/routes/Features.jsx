@@ -10,10 +10,11 @@ import { FEATURES_FAQ } from '../lib/faq';
 import Film from '../components/Film';
 import { FILM } from '../lib/film';
 import { ProofLine } from '../components/Proof';
+import FilmLoop from '../components/FilmLoop';
 
 const GROUPS = [
   {
-    id: 'write', eyebrow: 'Write together', title: 'One note, the whole team, live',
+    id: 'write', clip: 'transcript', eyebrow: 'Write together', title: 'One note, the whole team, live',
     line: 'Everyone in the meeting writes in the same note. You see who is typing where, and nothing is ever lost.',
     items: [
       [I.pen, 'Live co-writing', 'Shared notes update as teammates type.'],
@@ -25,7 +26,7 @@ const GROUPS = [
     ],
   },
   {
-    id: 'studio', eyebrow: 'The Studio', title: 'The same notes, in the shape you need',
+    id: 'studio', clip: 'sources', eyebrow: 'The Studio', title: 'The same notes, in the shape you need',
     line: 'Not everyone takes in a page of text. Turn notes into a summary, a picture, a deck or something to listen to, and ask questions with sources.',
     items: [
       [I.search, 'Ask with sources', 'Answers show the note they came from.'],
@@ -38,7 +39,7 @@ const GROUPS = [
     proof: ['e34', 's1'],
   },
   {
-    id: 'work', eyebrow: 'Make work move', title: 'Decisions leave the page and get done',
+    id: 'work', clip: 'standing', eyebrow: 'Make work move', title: 'Decisions leave the page and get done',
     line: 'Turn a decision into a task with an owner and a date. Review it on the board, and see where it stands without chasing anyone.',
     items: [
       [I.board, 'Kanban board', 'To do, In progress, In review, Done.'],
@@ -126,7 +127,7 @@ export default function Features() {
                   </ul>
                   {g.proof && <div className="fchap-proof">{g.proof.map((id) => <ProofLine key={id} id={id} />)}</div>}
                 </div>
-                <div className="fchap-art rv" style={{ '--rv': 1 }}><FeatureScene kind={g.id} /></div>
+                <div className={'fchap-art rv' + (g.clip ? ' film-art' : '')} style={{ '--rv': 1 }}>{g.clip ? <FilmLoop clip={g.clip} /> : <FeatureScene kind={g.id} />}</div>
               </div>
             </div>
           </section>

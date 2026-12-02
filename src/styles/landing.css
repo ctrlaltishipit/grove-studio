@@ -677,10 +677,17 @@
 .how-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--acc); color: var(--acc-ink); font-weight: 800; font-size: 14px; }
 .how-card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 /* The assign film under the four steps. */
-.how-clip { max-width: 780px; margin: 36px auto 0; }
+.how-clip { max-width: 860px; margin: 36px auto 0; }
 .how-clip figcaption { margin-top: 14px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .how-clip figcaption b { color: var(--ink); }
-.clip-frame .app-media { object-fit: cover; object-position: center; }
+/* Loops from the launch film (FilmLoop): 16:9, rounded, no border. */
+.film-loop { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #0F1F19;
+  box-shadow: 0 24px 50px -28px rgba(10,15,13,.45); }
+:root[data-theme="dark"] .film-loop { box-shadow: 0 24px 60px -26px rgba(0,0,0,.85), 0 0 0 1px color-mix(in oklab, var(--emerald-teal) 30%, transparent); }
+.how-clip .film-loop { border-radius: 20px; }
+.feat-card > .feat-film { border-radius: 14px; box-shadow: none; }
+.feat-card > .fp { aspect-ratio: 16 / 9; min-height: 0; }
+.film-card .film-loop { border-radius: 20px; }
 .week-wrap { margin-top: clamp(48px, 6vw, 80px); padding-top: 8px; }
 .week-wrap .mnote { top: -6px !important; }
 .site .h2-sm { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.02em; }

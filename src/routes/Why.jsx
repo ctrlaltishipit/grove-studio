@@ -4,7 +4,8 @@ import WaitlistBand from '../components/Waitlist';
 import { OriginStory, HackathonStory } from '../components/Origin';
 import { WHY_FAQ as FAQ } from '../lib/faq';
 import { FigureStrip, ProofLine, NotOurs } from '../components/Proof';
-import { VisualsFromNotes, DecisionFlow, LiveWriting, PrivacyRoles } from '../components/StoryVisuals';
+import { LiveWriting } from '../components/StoryVisuals';
+import FilmLoop from '../components/FilmLoop';
 
 // "Why GroveStudio": the story page. Plain words, short paragraphs, real
 // answers. No dashes, no jargon.
@@ -20,19 +21,19 @@ const STORY = [
     eyebrow: 'Assign',
     title: 'Decisions become tasks with owners',
     body: 'Press Assign on the note, pick an owner and a date, and press Add & notify. It becomes a card on the board, linked back to the note, so the owner always knows why the task exists.',
-    visual: <DecisionFlow />,
+    visual: <FilmLoop clip="owner" />, film: true,
   },
   {
     eyebrow: 'Understand',
     title: 'Notes you can read, see or hear',
     body: 'Long notes are hard to take in. GroveStudio turns them into a slide deck, a mind map, an infographic, or a short audio episode you can play on the way home. Write once, then take it in whichever way suits you.',
-    visual: <VisualsFromNotes />,
+    visual: <FilmLoop clip="catchup" />, film: true,
   },
   {
     eyebrow: 'Protect',
     title: 'Private when it matters',
     body: 'Private spaces are only yours. In shared spaces, admins decide who edits and who only views, and any author can lock a note. Sharing a space never shows your private notes.',
-    visual: <PrivacyRoles />,
+    visual: <FilmLoop clip="teams" />, film: true,
   },
 ];
 
@@ -95,13 +96,13 @@ export default function Why() {
         {STORY.map((s, i) => (
           <section key={s.title} className={'band' + (i % 2 ? ' band-sunken' : '')} aria-labelledby={`story-${i}`}>
             <div className={'wrap split split-visual' + (i % 2 ? ' rev' : '')}>
-              {i % 2 ? <div className="visual-card">{s.visual}</div> : null}
+              {i % 2 ? <div className={'visual-card' + (s.film ? ' film-card' : '')}>{s.visual}</div> : null}
               <div className="split-head">
                 <p className="eyebrow">{s.eyebrow}</p>
                 <h2 id={`story-${i}`}>{s.title}</h2>
                 <p className="lead">{s.body}</p>
               </div>
-              {i % 2 ? null : <div className="visual-card">{s.visual}</div>}
+              {i % 2 ? null : <div className={'visual-card' + (s.film ? ' film-card' : '')}>{s.visual}</div>}
             </div>
           </section>
         ))}
