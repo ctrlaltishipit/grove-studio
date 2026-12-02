@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 
 // Building blocks for the product walkthrough on the public site: a browser
 // frame around real screenshots and clips from the app, a sticky scroll story
-// whose picture follows the step you are reading, small animated SVG marks for
-// each step, a bento grid with a cursor spotlight, and a marquee.
+// whose screen follows the step you are reading (with a scroll-driven
+// pointer), small animated SVG marks for each step, a bento grid with a
+// cursor spotlight, and a marquee.
 // Every motion stops under prefers-reduced-motion (site.css).
 
 /* ------------------------------------------------------------ media -- */
 
-export function AppFrame({ media, label = 'app.grovestudio.io', className = '' }) {
+export function AppFrame({ media, label = 'app.grovestudio.io', className = '', children }) {
   return (
     <figure className={'app-frame ' + className}>
       <div className="app-frame-bar" aria-hidden="true">
@@ -17,13 +18,16 @@ export function AppFrame({ media, label = 'app.grovestudio.io', className = '' }
       </div>
       <div className="app-frame-body">
         <Media {...media} />
+        {children}
       </div>
     </figure>
   );
 }
 
-export function Media({ src, video, poster, alt, eager = false, focus }) {
-  const fx = focus ? { className: 'app-media focus', style: { '--fx': focus[0] + '%', '--fy': focus[1] + '%', '--fs': focus[2] } } : { className: 'app-media' };
+// Screens are shown as they are: no zoom, no pan. fit="contain" keeps a
+// short screenshot whole inside the 16:10 frame instead of cropping it.
+export function Media({ src, video, poster, alt, eager = false, fit }) {
+  const fx = { className: 'app-media' + (fit === 'contain' ? ' contain' : '') };
   const ref = useRef(null);
   // Clips only play while on screen, and never under reduced motion.
   useEffect(() => {
@@ -150,23 +154,75 @@ export function StepMark({ kind }) {
 
 /* ------------------------------------------------------ scroll story -- */
 // Text steps on the left scroll normally; the frame on the right sticks and
-// cross-fades to the active step's picture. On phones each step carries its
-// own picture inline and the sticky frame is hidden.
+// shows the active step's screen. The screens never move. When steps carry a
+// `click` point, a mouse pointer driven by scroll glides to that point,
+// clicks it, and the next screen takes over as the next step arrives.
+// On phones each step carries its own screen inline, with the pointer
+// resting on the thing it clicks, and the sticky frame is hidden.
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const CURSOR_START = [58, 78];
+
+function Pointer({ at }) {
+  const style = at ? { '--cx': at[0] + '%', '--cy': at[1] + '%' } : undefined;
+  return (
+    <span className={'story-pointer' + (at ? ' rest' : '')} style={style} aria-hidden="true">
+      <span className="story-ripple" />
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M5 3.2v15.6l4.1-3.9 2.6 5.9 2.9-1.3-2.6-5.8 5.7-.2L5 3.2z" />
+      </svg>
+    </span>
+  );
+}
 
 export function StoryScroll({ steps, idPrefix = 'step' }) {
   const [active, setActive] = useState(0);
   const refs = useRef([]);
+  const stageRef = useRef(null);
+  const withCursor = steps.some((s) => s.click);
+
   useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setActive(Number(e.target.dataset.i)); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, [steps.length]);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = window.innerHeight / 2;
+      let i = 0;
+      refs.current.forEach((el, k) => { if (el && el.getBoundingClientRect().top <= mid) i = k; });
+      setActive((prev) => (prev === i ? prev : i));
+      const stage = stageRef.current;
+      const el = refs.current[i];
+      if (!withCursor || !stage || !el || !steps[i].click) return;
+      // Progress through the active step: 0 when its top reaches the middle
+      // of the window, 1 when its bottom does.
+      const r = el.getBoundingClientRect();
+      const t = clamp01((mid - r.top) / r.height);
+      const from = (i > 0 && steps[i - 1].click) || CURSOR_START;
+      const to = steps[i].click;
+      const move = still ? 1 : ease(clamp01((t - 0.12) / 0.48));
+      const press = still ? 0 : clamp01((t - 0.62) / 0.26);
+      stage.style.setProperty('--cx', from[0] + (to[0] - from[0]) * move + '%');
+      stage.style.setProperty('--cy', from[1] + (to[1] - from[1]) * move + '%');
+      stage.style.setProperty('--press', press > 0 && press < 0.35 ? '0.84' : '1');
+      stage.style.setProperty('--ring', String(0.35 + press * 1.4));
+      stage.style.setProperty('--ring-o', press > 0 && press < 1 ? String(1 - press) : '0');
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [steps, withCursor]);
+
   const pct = steps.length > 1 ? (active / (steps.length - 1)) * 100 : 100;
 
   return (
-    <div className="story">
+    <div className={'story' + (withCursor ? ' story-clicks' : '')}>
       <ol className="story-steps">
         <span className="story-rail" aria-hidden="true"><span style={{ height: `${pct}%` }} /></span>
         {steps.map((s, i) => (
@@ -181,15 +237,17 @@ export function StoryScroll({ steps, idPrefix = 'step' }) {
             <h3>{s.title}</h3>
             <p>{s.body}</p>
             {s.points && <ul className="story-points">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-            <div className="story-inline"><AppFrame media={s.media} /></div>
+            <div className="story-inline">
+              <AppFrame media={s.media}>{s.click && <Pointer at={s.click} />}</AppFrame>
+            </div>
           </li>
         ))}
       </ol>
-      <div className="story-stage" aria-hidden="true">
+      <div className="story-stage" aria-hidden="true" ref={stageRef}>
         <div className="story-sticky">
           {steps.map((s, i) => (
             <div key={s.title} className={'story-slide' + (i === active ? ' on' : '')}>
-              <AppFrame media={{ ...s.media, eager: i === 0 }} />
+              <AppFrame media={{ ...s.media, eager: i === 0 }}>{s.click && <Pointer />}</AppFrame>
             </div>
           ))}
           <div className="story-dots">
