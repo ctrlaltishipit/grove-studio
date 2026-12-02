@@ -38,7 +38,7 @@ export const WORKFLOW = [
   {
     mark: 'respond',
     title: 'Reply, comment and follow up',
-    body: 'Before a task is due, its owner gets a check-in and answers On track, Blocked or Done. Blocked tells the person who assigned it straight away. Anyone can comment on any note they can see, in any project.',
+    body: 'While a task is in progress, its owner gets a check-in and answers On track, I’m blocked or Mark done. Blocked tells the person who assigned it straight away. Anyone can comment on any note they can see, in any project.',
     media: { src: T + 'comments.webp', alt: 'Comments on a note, with a reply box that supports dictation' },
   },
 ];
@@ -93,7 +93,7 @@ export const STORYLINE = [
   {
     mark: 'assign', when: 'Monday, 10:18', who: 'Priya R.', whoColor: 'var(--o5)',
     title: 'A decision becomes a task before the call ends',
-    body: 'They agree Arjun will send the updated deck by the end of the week. Priya turns that line into a task, picks Arjun as the owner and sets the date. The task keeps a link to the note where it was agreed.',
+    body: 'They agree Arjun will send the updated deck by the end of the week. Priya presses Assign on the note, picks Arjun as the owner and sets the date. The task keeps a link to the note where it was agreed.',
     points: ['Owner and due date in one step', 'Linked back to the note'],
     media: { focus: [57, 48, 1.45], src: S + 'assign.webp', alt: 'Creating a task and choosing Arjun as its owner' },
   },
@@ -132,8 +132,8 @@ export const STORYLINE = [
   {
     mark: 'respond', when: 'Friday, 09:00', who: 'Arjun M.', whoColor: 'var(--o3)',
     title: 'The check-in closes the loop',
-    body: 'Before the deadline, Arjun gets a check-in on his dashboard: still on track? He answers On track, I’m blocked or Mark done. If he is blocked, Priya is told straight away. The deck goes out on time, and the meeting actually turned into finished work.',
-    points: ['On track, Blocked or Done', 'Blocked alerts the assigner'],
-    media: { src: S + 'checkin.webp', alt: 'A task check-in with On track, Blocked and Done' },
+    body: 'While the deck is in progress, Arjun gets a check-in on his dashboard: still on track? He answers On track, I’m blocked or Mark done. If he is blocked, Priya is told straight away. The deck goes out on time, and the meeting actually turned into finished work.',
+    points: ['On track, I’m blocked or Mark done', 'Blocked alerts the assigner'],
+    media: { src: S + 'checkin.webp', alt: 'A task check-in with On track, I’m blocked and Mark done' },
   },
 ];

@@ -61,13 +61,13 @@ export default function NotificationsBell() {
         <div className="notif-pop">
           <header>
             <b>Notifications</b>
-            <span>assignments · mentions · check-ins</span>
+            <span>assignments · mentions · comments · blocked · done</span>
           </header>
           {notifications.length === 0 && (
             <div className="empty-note">
               {tasksReady
-                ? 'Quiet for now. Assignments and check-ins land here.'
-                : 'Notifications switch on once sql/06_grovestudio.sql is applied.'}
+                ? 'Quiet for now. Assignments, mentions, comments, and Blocked and Done updates land here.'
+                : "This part isn't available right now. Please try again later."}
             </div>
           )}
           {notifications.map((n) => {

@@ -84,7 +84,7 @@ export default function NotesList({ space, notes, members, presence, meUserId, m
 
       {!notes.length && (
         <div className="empty-note" style={{ background: 'var(--surface)', border: '1px dashed var(--border-strong)', borderRadius: 14 }}>
-          No notes yet. Hit <b>+ New note</b>. {isShared ? 'Teammates see it in their list right away.' : 'Only you will ever see what you write here.'}
+          No notes yet. Start one when the call starts, or paste the transcript your meeting app gave you. Press <b>+ New note</b>. {isShared ? 'Teammates see it in their list right away.' : 'Only you will ever see what you write here.'}
         </div>
       )}
     </div>

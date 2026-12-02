@@ -9,6 +9,7 @@ import { I, Icon } from '../components/Icons';
 import { FEATURES_FAQ } from '../lib/faq';
 import Film from '../components/Film';
 import { FILM } from '../lib/film';
+import { ProofLine } from '../components/Proof';
 
 const GROUPS = [
   {
@@ -30,22 +31,24 @@ const GROUPS = [
       [I.search, 'Ask with sources', 'Answers show the note they came from.'],
       [I.list, 'Summary', 'Decisions, open questions and next steps.'],
       [I.slides, 'Slide deck', 'Present it or download it.'],
-      [I.map, 'Mind map', 'The main themes as one picture.'],
-      [I.chart, 'Infographic', 'One image of the whole meeting.'],
+      [I.pen, 'Transcripts', 'Paste a meeting transcript into a note. The Studio reads it with your notes.'],
+      [I.map, 'Mind map and infographic', 'The main themes as one picture, or one page.'],
       [I.audio, 'Audio overview', 'A two-host episode about your notes.'],
     ],
+    proof: ['e34', 's1'],
   },
   {
     id: 'work', eyebrow: 'Make work move', title: 'Decisions leave the page and get done',
-    line: 'Turn a line into a task with an owner and a date. Review it on the board, and let check-ins do the chasing.',
+    line: 'Turn a decision into a task with an owner and a date. Review it on the board, and see where it stands without chasing anyone.',
     items: [
       [I.board, 'Kanban board', 'To do, In progress, In review, Done.'],
       [I.task, 'Tasks from notes', 'The task links back to its note.'],
-      [I.spark, 'Check-ins', 'On track, Blocked or Done before the deadline.'],
-      [I.bell, 'Notifications', 'Assignments, mentions and comments.'],
+      [I.spark, 'Check-ins', 'While a task is in progress: On track, I’m blocked or Mark done.'],
+      [I.bell, 'Notifications', 'Assignments, mentions, comments, Blocked and Done.'],
       [I.users, 'Roles', 'Admin, editor or viewer per person.'],
       [I.lock, 'Note locks', 'Only the author can edit, others read.'],
     ],
+    proof: ['e7'],
   },
   {
     id: 'share', eyebrow: 'Share in seconds', title: 'A code or an email, and they are in',
@@ -63,13 +66,13 @@ const GROUPS = [
 
 const ANYWHERE = [
   [I.cursor, 'Same note, live', 'Cursors with names, wherever people sit.'],
-  [I.bell, 'Nobody misses a thing', 'Tasks, mentions and comments find the right person.'],
-  [I.spark, 'Follow-up built in', 'Check-ins ask before a deadline slips.'],
+  [I.bell, 'In the right bell', 'Tasks, mentions and comments go to the person they’re for.'],
+  [I.spark, 'Follow-up built in', 'Check-ins on work in progress, on each owner’s dashboard.'],
 ];
 
 export default function Features() {
   usePageMeta(
-    'GroveStudio features: live notes, the Studio, Kanban board, check-ins and sharing',
+    'GroveStudio features: live notes, transcripts, the Studio, Kanban board, check-ins and sharing',
     'Every GroveStudio feature: live co-writing with named cursors and version history, a Studio that makes summaries, slides, mind maps, infographics and audio, a Kanban board with check-ins, and sharing by code or email.'
   );
   return (
@@ -85,7 +88,7 @@ export default function Features() {
               <p className="hero-sub enter" style={{ '--d': 2 }}>One place to write it together, see it your way and get it done.</p>
               <div className="hero-actions enter" style={{ '--d': 4 }}>
                 <Link className="s-btn s-btn-primary s-btn-lg" to="/inside">Look inside the app <Arrow /></Link>
-                <a className="s-btn s-btn-quiet s-btn-lg" href="#early-access">Get early access</a>
+                <Link className="s-btn s-btn-quiet s-btn-lg" to="/signin">Start a space free</Link>
               </div>
             </div>
             <div className="hero-visual enter" style={{ '--d': 2 }}><IsoHero /></div>
@@ -121,6 +124,7 @@ export default function Features() {
                       </li>
                     ))}
                   </ul>
+                  {g.proof && <div className="fchap-proof">{g.proof.map((id) => <ProofLine key={id} id={id} />)}</div>}
                 </div>
                 <div className="fchap-art rv" style={{ '--rv': 1 }}><FeatureScene kind={g.id} /></div>
               </div>

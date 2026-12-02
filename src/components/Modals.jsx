@@ -5,6 +5,7 @@ import { useAuth, useData, useToast } from '../state/Store';
 import { joinSpace, createSpace, getSpace, notify, inviteByEmail } from '../lib/api';
 import { DEMO_SPACE_ID, DEMO_JOIN_CODE } from '../lib/demoData';
 import { spaceTile } from '../lib/colors';
+import { signInWithGoogle } from '../lib/auth';
 
 export function JoinModal({ onClose, initialCode = '' }) {
   const nav = useNavigate();
@@ -76,9 +77,27 @@ export function JoinModal({ onClose, initialCode = '' }) {
   );
 }
 
+// Guests hold their sign-in in this browser only. Before they bring a team
+// into a space they made, say so plainly and offer Google (F10).
+export function GuestNotice({ admin = true }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="guest-notice" role="note">
+      <p>
+        You’re a guest. Your sign-in lives only in this browser{admin ? ', and you’re this space’s admin' : ''}.
+        Continue with Google before you invite your team, so you don’t lose access.
+      </p>
+      <button className="btn btn-sm" disabled={busy} onClick={async () => { setBusy(true); try { await signInWithGoogle(); } catch { setBusy(false); } }}>
+        {busy ? 'One moment…' : 'Continue with Google'}
+      </button>
+      <span className="fine">Signing in with Google starts a new account. Spaces you made as a guest stay with this guest sign-in.</span>
+    </div>
+  );
+}
+
 export function NewSpaceModal({ onClose }) {
   const nav = useNavigate();
-  const { displayName } = useAuth();
+  const { displayName, user } = useAuth();
   const { refreshSpaces } = useData();
   const { toast } = useToast();
   const [name, setName] = useState('');
@@ -127,6 +146,7 @@ export function NewSpaceModal({ onClose }) {
             <span>Live co-editing, board + assignments.</span>
           </button>
         </div>
+        {kind === 'shared' && user?.is_anonymous && <GuestNotice />}
         <button className="btn btn-primary" style={{ height: 40 }} disabled={busy || !name.trim()} onClick={create}>
           {busy ? 'Creating…' : 'Create space'}
         </button>

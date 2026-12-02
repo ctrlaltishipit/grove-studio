@@ -54,6 +54,9 @@ export default function Board({ space, tasks, members, notes, onChanged, openAss
         <span className="hint">Assign a card and its owner is notified straight away, with the note link and deadline.</span>
         <span className="n">{tasks.length} task{tasks.length === 1 ? '' : 's'}</span>
       </div>
+      {tasks.length === 0 && (
+        <div className="empty-note board-empty">No tasks yet. Decisions become tasks here when someone presses Assign in a note.</div>
+      )}
       <div className="board-cols">
         {COLS.map((c) => {
           const cards = tasks.filter((t) => t.status === c.key);

@@ -9,7 +9,7 @@ const WORDS = [
   ['turned into slides.', 1],
   ['mapped as one picture.', 1],
   ['made into tasks.', 2],
-  ['followed up for you.', 2],
+  ['followed up from one dashboard.', 2],
   ['shared with a code.', 3],
 ];
 const STEPS = [

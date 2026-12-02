@@ -231,7 +231,7 @@ export const BentoArt = {
     <svg viewBox="0 0 220 90" className="ba">
       <rect x="6" y="10" width="208" height="70" rx="12" className="ba-panel" />
       <path d="M22 32h120M22 48h150M22 64h90" className="ba-line" />
-      <g className="ba-cur ba-cur1"><rect x="0" y="0" width="2.5" height="14" /><rect x="0" y="-12" width="34" height="11" rx="3" /><text x="5" y="-4">Meera</text></g>
+      <g className="ba-cur ba-cur1"><rect x="0" y="0" width="2.5" height="14" /><rect x="0" y="-12" width="34" height="11" rx="3" /><text x="5" y="-4">Priya</text></g>
       <g className="ba-cur ba-cur2"><rect x="0" y="0" width="2.5" height="14" /><rect x="0" y="-12" width="30" height="11" rx="3" /><text x="5" y="-4">Arjun</text></g>
     </svg>
   ),
@@ -261,8 +261,22 @@ export const BentoArt = {
   ),
   checkin: (
     <div className="ba-checkin">
-      <span className="ba-q">How is the pricing draft going?</span>
-      <span className="ba-btns"><b className="on">On track</b><b>Blocked</b><b>Done</b></span>
+      <span className="ba-q">Still on track? Send the updated deck, due Fri.</span>
+      <span className="ba-btns"><b className="on">On track</b><b>I’m blocked</b><b>Mark done</b></span>
+    </div>
+  ),
+  transcript: (
+    <div className="ba-transcript">
+      <span className="bt-src"><i>Transcript</i>Priya: Arjun, can you send the deck by Friday?</span>
+      <span className="bt-src"><i>Notes</i>Decision: updated deck goes to the client</span>
+      <span className="bt-out">Next step: Send the updated deck · Arjun · Fri</span>
+    </div>
+  ),
+  due: (
+    <div className="ba-due">
+      <span><b>Send the updated deck</b><em className="amber">Due in 2 days</em></span>
+      <span><b>Write the launch FAQ</b><em className="red">Late</em></span>
+      <span><b>Book the demo room</b><em>Due next week</em></span>
     </div>
   ),
   comments: (

@@ -25,7 +25,7 @@ export const HOW = [
 export const NOTES = {
   preview: ['Why a preview?', 'I wanted you to feel the app in ten seconds, before any sign-in. If it does not click here, it will not click later.'],
   problem: ['The itch', 'Teams have great meetings. Then by Friday nobody remembers who said they would do what. That gap is the whole reason this exists.'],
-  story: ['Every screen is real', 'These are captures of the app working, signed in, with two people in one space. Nothing here is a mock-up.'],
+  story: ['Every screen is real', 'These are captures of the app working, signed in, with two people in one space.'],
   bento: ['Fewer tools', 'Docs hold words. Boards hold tasks. I wanted one place that holds both, and links them.'],
   teams: ['Built for the long run', 'The first version took 48 hours. Everything after that went into making it something a team can rely on every day.'],
   features: ['Plain words, on purpose', 'If a feature needs a manual, we have not finished designing it yet.'],

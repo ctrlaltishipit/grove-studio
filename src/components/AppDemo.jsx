@@ -359,7 +359,7 @@ export default function AppDemo() {
                       <p className={'dm-line dm-hl' + (taskMade ? ' made' : '')}>
                         {name ? name.split(' ')[0] : 'Priya'} sends the updated deck by Friday.
                         <button data-d="maketask" className="dm-mk" onClick={makeTask} tabIndex={scene === 1 ? 0 : -1}>
-                          {taskMade ? <>Task on the board <Ico d="M5 12l5 5 9-11" size={12} /></> : <>+ Make task</>}
+                          {taskMade ? <>Task on the board <Ico d="M5 12l5 5 9-11" size={12} /></> : <>+ Assign</>}
                         </button>
                       </p>
                       <label className="dm-line dm-mine">

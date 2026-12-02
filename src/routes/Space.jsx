@@ -210,7 +210,7 @@ function LiveSpace() {
               onDeleted={() => removeNote(openNote)}
               onChanged={refresh}
               onShare={() => setModal({ name: 'share', note: openNote })}
-              onAssignNew={() => setModal({ name: 'newtask', status: 'todo', noteId: openNote.id, title: openNote.title })}
+              onAssignNew={(picked) => setModal({ name: 'newtask', status: 'todo', noteId: openNote.id, title: picked || openNote.title })}
               onReassign={(t) => setModal({ name: 'assign', task: t })}
             />
           )}
@@ -226,8 +226,7 @@ function LiveSpace() {
             ) : (
               <div style={{ padding: 22 }}>
                 <div className="setup-callout">
-                  The board needs one more backend step: paste <code>sql/06_grovestudio.sql</code> into
-                  the Supabase SQL editor and reload. Notes and live co-writing already work.
+                  The board isn't available right now. Please try again later. Notes and live co-writing still work.
                 </div>
               </div>
             )

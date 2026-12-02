@@ -3,6 +3,7 @@ import PublicNav, { SiteFooter, usePageMeta } from '../components/PublicNav';
 import WaitlistBand from '../components/Waitlist';
 import { OriginStory, HackathonStory } from '../components/Origin';
 import { WHY_FAQ as FAQ } from '../lib/faq';
+import { FigureStrip, ProofLine, NotOurs } from '../components/Proof';
 import { VisualsFromNotes, DecisionFlow, LiveWriting, PrivacyRoles } from '../components/StoryVisuals';
 
 // "Why GroveStudio": the story page. Plain words, short paragraphs, real
@@ -18,7 +19,7 @@ const STORY = [
   {
     eyebrow: 'Assign',
     title: 'Decisions become tasks with owners',
-    body: 'Pick a sentence and turn it into a task in two clicks. It gets an owner, a date, and a card on the board. The card links back to the note, so the owner always knows why the task exists.',
+    body: 'Press Assign on the note, pick an owner and a date, and press Add & notify. It becomes a card on the board, linked back to the note, so the owner always knows why the task exists.',
     visual: <DecisionFlow />,
   },
   {
@@ -37,9 +38,9 @@ const STORY = [
 
 const REASONS = [
   ['One place for the whole job', 'Docs hold words. Boards hold tasks. GroveStudio holds both, and links them.'],
-  ['Answers you can check', 'Ask a question and the Studio answers only from your notes, with the source note attached.'],
+  ['Answers you can check', 'The Studio is told to answer only from the notes you pick, and shows the source note.'],
   ['Easy to join', 'A six-character code or an email invite gets a teammate in from any browser.'],
-  ['Follow-up is built in', 'Owners get a short check-in before each deadline, so work does not stall in silence.'],
+  ['Follow-up is built in', 'While a task is in progress, the owner gets a short check-in, and I’m blocked tells the person who gave it to them.'],
 ];
 
 
@@ -67,6 +68,19 @@ export default function Why() {
         <HackathonStory />
 
         <OriginStory id="origin" />
+
+        <section className="band band-deep" id="why-now" aria-labelledby="why-now-h">
+          <div className="wrap">
+            <div className="sec-head center rv">
+              <p className="eyebrow">Why now</p>
+              <h2 id="why-now-h">Teams are spread out, and the call is where decisions get made.</h2>
+              <p className="lead" style={{ marginInline: 'auto' }}>Your team sits in different offices, homes and time zones. Not everyone can join every call, so what was decided has to reach them in writing, with a name and a date on it.</p>
+            </div>
+            <FigureStrip ids={['e19', 'e23', 'e9']} dark />
+            <ProofLine id="s8" />
+            <NotOurs />
+          </div>
+        </section>
 
         <section className="band band-sunken showcase-head" aria-labelledby="showcase-h">
           <div className="wrap">

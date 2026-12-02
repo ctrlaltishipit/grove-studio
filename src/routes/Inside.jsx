@@ -21,7 +21,7 @@ const SHORT = [
   'Owner and due date, from the note.',
   'To do, In progress, In review, Done.',
   'Your tasks and alerts in one place.',
-  'On track, Blocked or Done.',
+  'On track, I’m blocked or Mark done.',
 ];
 
 function StoryStrip() {
