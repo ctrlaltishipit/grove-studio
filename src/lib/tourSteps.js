@@ -51,7 +51,12 @@ export const WORKFLOW = [
   },
 ];
 
-// The full walkthrough, from first visit to follow-up.
+// The full walkthrough, from first visit to follow-up. Every screen is a still
+// (a clip shows its poster) and the pointer clicks the control that leads to
+// the next step, as % of the 16:10 frame: Continue as guest, New space,
+// Summary, Board, Create, Home, the task's note, Send.
+const TOUR_CLICKS = [[50, 62.3], [69.2, 9.9], [87.8, 19.4], [24.9, 7.8], [21.2, 50.4], [4.3, 13.6], [46.5, 36.1], [69, 86]];
+const still = (m) => (m.video ? { src: m.poster, alt: m.alt } : m);
 export const TOUR = [
   {
     mark: 'signin',
@@ -74,7 +79,7 @@ export const TOUR = [
     ...s,
     points: ['Summary, mind map, slide deck, infographic, audio', 'Answers with the source note attached'],
   } : s)),
-];
+].map((s, i) => ({ ...s, media: still(s.media), click: TOUR_CLICKS[i] }));
 
 export const STUDIO_GALLERY = [
   { src: T + 'mindmap.webp', alt: 'A mind map made by the Studio from three notes', label: 'Mind map' },

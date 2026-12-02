@@ -153,8 +153,9 @@ export function StepMark({ kind }) {
 }
 
 /* ------------------------------------------------------ scroll story -- */
-// Text steps on the left scroll normally; the frame on the right sticks and
-// shows the active step's screen. The screens never move. When steps carry a
+// Text steps on the left scroll normally; the frame on the right sticks, set
+// at a fixed 3D angle, and shows the active step's screen. The frame and the
+// screens never move; only the screen inside changes. When steps carry a
 // `click` point, a mouse pointer driven by scroll glides to that point,
 // clicks it, and the next screen takes over as the next step arrives.
 // On phones each step carries its own screen inline, with the pointer
@@ -251,6 +252,12 @@ export function StoryScroll({ steps, idPrefix = 'step' }) {
             </div>
           ))}
           <div className="story-dots">
+            {withCursor && (
+              <span className={'story-hint' + (active === 0 ? '' : ' off')}>
+                <svg viewBox="0 0 16 24" width="14" height="21"><rect x="1" y="1" width="14" height="22" rx="7" /><line className="story-wheel" x1="8" y1="5.5" x2="8" y2="9" /></svg>
+                Scroll
+              </span>
+            )}
             {steps.map((s, i) => <span key={s.title} className={i === active ? 'on' : ''} />)}
           </div>
         </div>
