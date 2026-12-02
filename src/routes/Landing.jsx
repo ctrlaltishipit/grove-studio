@@ -3,22 +3,23 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../state/Store';
 import PublicNav, { SiteFooter, Arrow, usePageMeta } from '../components/PublicNav';
 import HeroMock from '../components/HeroMock';
-import { StoryScroll, Bento, BentoArt, Marquee, AppFrame } from '../components/Tour';
+import { StoryScroll, Bento, BentoArt, Marquee } from '../components/Tour';
+import FilmLoop from '../components/FilmLoop';
 import AppDemo from '../components/AppDemo';
 import WaitlistBand from '../components/Waitlist';
 import { Globe } from '../components/Visuals';
 import { MarginNote } from '../components/Origin';
 import { FigureStrip, ProofLine, NotOurs } from '../components/Proof';
 import { FIG } from '../lib/evidence';
-import { STORYLINE, CAST, ASSIGN_CLIP } from '../lib/tourSteps';
+import { STORYLINE, CAST } from '../lib/tourSteps';
 import { savePendingJoin } from '../lib/local';
 import { HOME_FAQ as FAQ } from '../lib/faq';
 
 // Features: three blocks, each with a small preview that reads at a glance.
 const FEATURES = [
   { id: 'spaces', title: 'Private & shared spaces', body: 'A space is one project and holds its notes. Private spaces are for you alone. In a shared space everyone writes in the same note and sees it update as teammates type.' },
-  { id: 'board', title: 'A board that assigns', body: 'Every shared space has a board. Assign a task or reassign it in one step, and its owner is notified straight away with the note link, what needs doing and the deadline.' },
-  { id: 'studio', title: 'A studio that follows up', body: 'Summaries, audio overviews, slide decks, mind maps and infographics from the notes you pick. While a task is in progress, its owner gets a check-in: On track, I’m blocked or Mark done.' },
+  { id: 'board', clip: 'ping', title: 'A board that assigns', body: 'Every shared space has a board. Assign a task or reassign it in one step, and its owner is notified straight away with the note link, what needs doing and the deadline.' },
+  { id: 'studio', clip: 'checkin', title: 'A studio that follows up', body: 'Summaries, audio overviews, slide decks, mind maps and infographics from the notes you pick. While a task is in progress, its owner gets a check-in: On track, I’m blocked or Mark done.' },
 ];
 const STUDIO_OUTPUTS = ['Summary', 'Audio overview', 'Slide deck', 'Mind map', 'Infographic', 'Check-ins'];
 
@@ -201,7 +202,7 @@ export default function Landing() {
             <div className="feat-grid">
               {FEATURES.map((f, i) => (
                 <article key={f.id} className="feat-card rv" style={{ '--rv': i }} aria-labelledby={`feat-${f.id}`}>
-                  <FeaturePreview kind={f.id} />
+                  {f.clip ? <FilmLoop clip={f.clip} className="feat-film" /> : <FeaturePreview kind={f.id} />}
                   <h3 id={`feat-${f.id}`}>{f.title}</h3>
                   <p>{f.body}</p>
                 </article>
@@ -238,7 +239,7 @@ export default function Landing() {
               ))}
             </ol>
             <figure className="how-clip rv">
-              <AppFrame media={ASSIGN_CLIP} className="clip-frame" />
+              <FilmLoop clip="hero" />
               <figcaption><b>Step 02 in 12 seconds.</b> Priya gives the deck to Arjun with a date, before the call ends. He is notified, and it lands on his dashboard and the board.</figcaption>
             </figure>
             <div className="center-link rv"><Link to="/tour" className="text-link">See each step in the product tour <Arrow /></Link></div>

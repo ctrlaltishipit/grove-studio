@@ -4,14 +4,6 @@
 
 const T = '/tour/';
 
-// The assign film, shown once, under the four steps on the home page: Assign
-// on a note, an owner and a date, Add & notify, the owner's bell, their
-// dashboard and the board. 12 seconds, 720 x 406, no sound.
-export const ASSIGN_CLIP = {
-  video: T + 'clip-assign-v2.mp4', poster: T + 'clip-assign-v2-poster.webp', ratio: '720 / 406',
-  alt: 'Priya presses Assign on a note, gives the task to Arjun with a due date and presses Add & notify. Arjun is notified, and the task appears on his dashboard and on the board.',
-};
-
 export const WORKFLOW = [
   {
     mark: 'write',
