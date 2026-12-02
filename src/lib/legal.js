@@ -5,14 +5,14 @@
 // Every statement here describes how the app actually works today. If the
 // app changes (a new AI provider, analytics, payments), update this file.
 //
-// OWNER TO CONFIRM before relying on these pages: the legal name of the
-// business, a contact email, and the governing law (see CONTACT below).
+// Business name and contact email confirmed by the owner, 2 December 2026.
+// OWNER TO CONFIRM: the governing law.
 
 export const UPDATED = '2 December 2026';
 
-// How people reach us. No dedicated address exists yet, so the pages point
-// to replying to any GroveStudio email. Set CONTACT_EMAIL to a real inbox.
-export const CONTACT_EMAIL = '';
+// Who runs GroveStudio, and how people reach us.
+export const BUSINESS_NAME = 'GroveStudio.io';
+export const CONTACT_EMAIL = 'deekshitha.sreerala@gmail.com';
 const contact = CONTACT_EMAIL
   ? `email ${CONTACT_EMAIL}`
   : 'reply to any email you have received from GroveStudio (joining the early access list sends you one)';
@@ -29,7 +29,7 @@ export const PRIVACY = {
   sections: [
     {
       id: 'who', h: 'Who we are',
-      p: ['GroveStudio is a workspace where teams write meeting notes together, turn them into summaries, slides, mind maps, infographics and audio, and follow up on tasks. In this note, "we" means the team that runs GroveStudio at grovestudio.io, and "you" means anyone who visits the website or uses the app.'],
+      p: ['GroveStudio is a workspace where teams write meeting notes together, turn them into summaries, slides, mind maps, infographics and audio, and follow up on tasks. In this note, "we" means ' + BUSINESS_NAME + ', which runs GroveStudio at grovestudio.io, and "you" means anyone who visits the website or uses the app.'],
     },
     {
       id: 'collect', h: 'What we collect',
@@ -141,7 +141,7 @@ export const TERMS = {
   sections: [
     {
       id: 'agree', h: 'Agreeing to these terms',
-      p: ['These terms are between you and the team that runs GroveStudio. If you use GroveStudio for a company or team, you confirm you are allowed to accept these terms for it. If you do not agree, please do not use GroveStudio. Our Privacy note explains how we handle personal data and is part of these terms.'],
+      p: [`These terms are between you and ${BUSINESS_NAME}, which runs GroveStudio.`+' If you use GroveStudio for a company or team, you confirm you are allowed to accept these terms for it. If you do not agree, please do not use GroveStudio. Our Privacy note explains how we handle personal data and is part of these terms.'],
     },
     {
       id: 'service', h: 'What GroveStudio is',
