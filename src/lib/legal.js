@@ -215,7 +215,7 @@ export const TERMS = {
     },
     {
       id: 'law', h: 'Governing law',
-      p: ['These terms are governed by the laws of India, and the courts of India will deal with any dispute about them or about GroveStudio. If you use GroveStudio as a consumer, this does not take away any protection you have under the laws of the country where you live.'],
+      p: ['GroveStudio is run from India, so these terms are governed by the laws of India, and the courts of India will deal with any dispute about them or about GroveStudio. Wherever you live, you keep the rights your local laws give you that cannot be signed away, including your consumer and privacy rights. Nothing in these terms takes those away.'],
     },
     {
       id: 'changes', h: 'Changes to these terms',
