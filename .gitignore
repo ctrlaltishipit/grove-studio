@@ -13,3 +13,6 @@ dist
 # Local Python env and bytecode (left over from the earlier tree)
 .venv
 __pycache__/
+
+# Supabase CLI local cache
+supabase/.temp/
