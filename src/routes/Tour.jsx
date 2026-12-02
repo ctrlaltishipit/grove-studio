@@ -31,8 +31,9 @@ export default function Tour() {
           </div>
         </section>
 
-        <section className="band band-sunken" aria-label="Walkthrough">
+        <section className="band band-sunken" aria-labelledby="walk-h">
           <div className="wrap">
+            <h2 id="walk-h" className="sr-only">Eight steps, from sign-in to follow-up</h2>
             <StoryScroll steps={TOUR} idPrefix="tour" />
           </div>
         </section>

@@ -126,19 +126,17 @@ export default function PublicNav() {
           <Link to="/" className="site-brand" aria-label="GroveStudio home"><Wordmark /></Link>
           <nav className="site-links" aria-label="Site" ref={navRef} onMouseLeave={resetPill}>
             {pill && <span className="site-pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width }} />}
-            {LINKS.slice(1).map(([to, label]) => (
+            {LINKS.slice(1, 3).map(([to, label]) => (
               <NavLink key={to} to={to} className={({ isActive }) => 'site-link' + (isActive ? ' on' : '')}
                 onMouseEnter={(e) => placePill(e.currentTarget)} onFocus={(e) => placePill(e.currentTarget)}>{label}</NavLink>
             ))}
           </nav>
           <div className="site-actions">
-            <button className="icon-btn" onClick={toggleTheme} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
-              <SunMoon dark={dark} />
+            <button className="theme-pill" onClick={toggleTheme} aria-pressed={dark}
+              aria-label={`Theme: ${dark ? 'Dark' : 'Light'}. Switch to ${dark ? 'light' : 'dark'} mode`}>
+              <SunMoon dark={dark} /><span>{dark ? 'Dark' : 'Light'}</span>
             </button>
-            <a className="s-btn s-btn-quiet s-btn-sm hide-sm" href="#early-access">Early access</a>
-            <button className="s-btn s-btn-primary s-btn-sm hide-sm" onClick={go}>
-              {user ? 'Open GroveStudio' : 'Sign in'}
-            </button>
+            <button className="s-btn s-btn-primary s-btn-sm hide-sm" onClick={go}>Open GroveStudio</button>
             <button className="icon-btn show-sm" aria-expanded={open} aria-controls="site-menu"
               aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
               <span className={'burger' + (open ? ' x' : '')} aria-hidden="true"><i /><i /></span>
@@ -152,9 +150,8 @@ export default function PublicNav() {
             <NavLink key={to} to={to} end className={({ isActive }) => 'site-menu-link' + (isActive ? ' on' : '')}>{label}</NavLink>
           ))}
         </nav>
-        <a className="s-btn s-btn-quiet s-btn-lg s-btn-block" href="#early-access" onClick={() => setOpen(false)}>Get early access</a>
         <button className="s-btn s-btn-primary s-btn-lg s-btn-block" onClick={go}>
-          {user ? 'Open GroveStudio' : 'Sign in'} <Arrow />
+          Open GroveStudio <Arrow />
         </button>
       </div>
     </>

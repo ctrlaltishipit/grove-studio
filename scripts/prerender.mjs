@@ -38,13 +38,17 @@ const faqHtml = (faq) => faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>
 
 const ROUTES = [
   {
-    path: '/', title: 'GroveStudio: team meeting notes, tasks and follow-ups in one place',
-    description: 'GroveStudio is a collaborative workspace for teams. Write meeting notes together, turn them into summaries, slides and audio, assign tasks on a Kanban board, and track everything from one dashboard.',
+    path: '/', title: 'GroveStudio: collaborative meeting notes that turn into tasks',
+    description: 'Write meeting notes together in shared or private workspaces, turn decisions into tasks with owners and deadlines, and get summaries and mind maps. Nothing to install.',
     ld: [ORG, APP, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'GroveStudio', url: SITE, publisher: { '@id': `${SITE}/#org` } }, faqLd(HOME_FAQ)],
-    body: `<h1>Meeting notes that turn into finished work.</h1>
-<p>Write notes together in real time, or paste in your meeting transcript. Give each decision an owner and a date before the call ends, catch up in the format you like, and follow up from one dashboard.</p>
-<h2>Every meeting leaves two jobs that nobody owns.</h2><p>Saying who will do it and by when, while everyone is still on the call. And checking on it afterwards. Both feel a little awkward, so they get skipped, or they land on the person who runs the call. GroveStudio lets your team put one name and one date on every decision before the call ends.</p>
-<h2>What GroveStudio does: give every decision from your meeting one name and one date, before the call ends.</h2><p>GroveStudio is one shared space for your meeting notes and the work that comes out of them. Your team writes the notes together during the call, turns each decision into a task with an owner and a due date, and follows it from one dashboard. Anyone who missed the call catches up in the format they like.</p>
+    body: `<p>notes → tasks → done</p><h1>Notes that don’t stop at being notes.</h1>
+<p>Write together in live shared spaces, or keep private spaces only you can see. Get a summary of the meeting, surface the next steps, assign each task to the right person with a deadline, and check in while the work is in progress.</p>
+<p>Six-character codes · nothing to install · private stays private</p>
+<h2>Why GroveStudio</h2><p>Every meeting leaves two jobs that nobody owns. Saying who will do it and by when, while everyone is still on the call. And checking on it afterwards. GroveStudio lets your team put one name and one date on every decision before the call ends.</p>
+<h2>Features</h2>
+<h3>Private &amp; shared spaces</h3><p>A space is one project and holds its notes. Private spaces are for you alone. In a shared space everyone writes in the same note and sees it update as teammates type.</p>
+<h3>A board that assigns</h3><p>Every shared space has a board. Assign a task or reassign it in one step, and its owner is notified straight away with the note link, what needs doing and the deadline.</p>
+<h3>A studio that follows up</h3><p>Summaries, audio overviews, slide decks, mind maps and infographics from the notes you pick. While a task is in progress, its owner gets a check-in: On track, I’m blocked or Mark done.</p>
 <h2>From the call to done, in four steps</h2><ol><li>Write it together</li><li>Assign it before you hang up</li><li>Follow it without chasing</li><li>Catch up anyone who missed it</li></ol>
 <h2>Follow one meeting through a week</h2><ol>${STORYLINE.map((s) => `<li><h3>${esc(s.when)}: ${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol>
 <h2>Built for teams that collaborate every day, from anywhere</h2><p>Roles for every person, private spaces, version history and answers that cite their source note, for teams in different cities and time zones.</p>
