@@ -252,7 +252,7 @@ function Thread({ note, space, meUserId, meName, meAvatar, live, remoteComment, 
       }
     } catch (e) {
       toast('Comment not sent', features.tasks === false
-        ? 'Comments switch on once sql/06_grovestudio.sql is applied.'
+        ? "This part isn't available right now. Please try again later."
         : e.message, 'warn');
     }
     setBusy(false);
@@ -300,7 +300,7 @@ function Thread({ note, space, meUserId, meName, meAvatar, live, remoteComment, 
       {comments !== null && comments.length === 0 && (
         <div style={{ fontSize: 12.5, color: 'var(--faint)', marginBottom: 12 }}>
           {features.tasks === false
-            ? 'Comments switch on once sql/06_grovestudio.sql is applied to the backend.'
+            ? "This part isn't available right now. Please try again later."
             : 'No comments yet. Say something and everyone in the space sees it straight away.'}
         </div>
       )}
@@ -773,7 +773,7 @@ export default function NoteEditor({
               : lockedByAuthor
                 ? `View only. ${author?.name ?? 'The author'} set this note so only they can edit it.`
                 : readOnly
-                  ? 'View only. Co-editing switches on once sql/06_grovestudio.sql is applied to the backend.'
+                  ? "View only for now. Co-editing isn't available right now. Please try again later."
                   : `Every keystroke saves, typed or dictated, and ${audienceLine}.${isSharedNote ? ' Type @ to mention a teammate.' : ''}`}
         </span>
         {isSharedNote && collabOn && (

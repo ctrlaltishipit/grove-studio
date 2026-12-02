@@ -226,8 +226,7 @@ function LiveSpace() {
             ) : (
               <div style={{ padding: 22 }}>
                 <div className="setup-callout">
-                  The board needs one more backend step: paste <code>sql/06_grovestudio.sql</code> into
-                  the Supabase SQL editor and reload. Notes and live co-writing already work.
+                  The board isn't available right now. Please try again later. Notes and live co-writing still work.
                 </div>
               </div>
             )

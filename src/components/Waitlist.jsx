@@ -3,8 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../state/Store';
 import { Arrow } from './PublicNav';
 
-// The closing call to action on every public page: join the early access
-// list, optionally with product news, or skip the wait and open the app.
+// The closing band on every public page: start a space first, and beside it
+// the list for hearing when new features open (07, section 4).
 // Posts to /api/waitlist (server/index.mjs -> join_waitlist in sql/09).
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -24,7 +24,7 @@ function Sprouts() {
   );
 }
 
-export default function WaitlistBand({ source = 'site', title = 'Get early access', line = 'Join the list to hear first when new features open. Add product news if you want it. No spam, and you can leave any time.' }) {
+export default function WaitlistBand({ source = 'site', title = 'Start with your next meeting.', line = 'Make a space, share the six-character code at the start of the call, and give every decision a name and a date before you hang up. Free in early access, in any browser, with nothing to install.' }) {
   const nav = useNavigate();
   const { user } = useAuth();
   const [email, setEmail] = useState('');
@@ -57,9 +57,12 @@ export default function WaitlistBand({ source = 'site', title = 'Get early acces
       <div className="wl-glow" aria-hidden="true" />
       <div className="wrap wl-inner">
         <div className="wl-copy rv">
-          <p className="eyebrow"><span className="sprout-dot" />Early access</p>
+          <p className="eyebrow"><span className="sprout-dot" />Free in early access</p>
           <h2 id="wl-h">{title}</h2>
           <p className="wl-line">{line}</p>
+          <button className="s-btn s-btn-lg hx-primary wl-start" onClick={() => nav(user ? '/app' : '/signin')}>
+            {user ? 'Open GroveStudio' : 'Start a space free'} <Arrow />
+          </button>
           <Sprouts />
         </div>
 
@@ -76,6 +79,7 @@ export default function WaitlistBand({ source = 'site', title = 'Get early acces
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
+              <h3 className="wl-card-h">Hear when new features open</h3>
               <label htmlFor={`wl-email-${source}`} className="wl-label">Work email</label>
               <div className="wl-row">
                 <input id={`wl-email-${source}`} type="email" inputMode="email" autoComplete="email" placeholder="you@company.com"
@@ -95,10 +99,6 @@ export default function WaitlistBand({ source = 'site', title = 'Get early acces
               <p id={`wl-msg-${source}`} className={'wl-msg' + (state.s === 'error' ? ' err' : '')} role={state.s === 'error' ? 'alert' : undefined}>
                 {state.s === 'error' ? state.msg : <>We only use your email to write to you about GroveStudio. See the <Link to="/privacy">Privacy note</Link>.</>}
               </p>
-              <div className="wl-or"><span>or</span></div>
-              <button type="button" className="s-btn s-btn-quiet s-btn-block" onClick={() => nav(user ? '/app' : '/signin')}>
-                {user ? 'Open GroveStudio' : 'Try it now, free in your browser'}
-              </button>
             </form>
           )}
         </div>

@@ -80,9 +80,9 @@ Turn a decision into a task and assign it to a teammate, from the board, or stra
 
 Your dashboard has an "Assigned to you" list: every task across every space, with live status.
 
-Then the part no other notetaker has: GroveStudio follows up. When a task is due it checks in: On track, Blocked, or Done in one tap. "Blocked" tells the assigner right away, so work never quietly dies.
+Then the follow-up. While a task is in progress, its owner gets a check-in: On track, I'm blocked, or Mark done. "I'm blocked" tells the person who assigned it right away, so work does not stall in silence.
 
-That's the whole loop: capture together, decide, assign, and get followed up until it's done.`,
+That's the whole loop: capture together, decide, assign, and follow it from one dashboard.`,
   },
 ];
 

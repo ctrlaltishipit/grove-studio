@@ -181,9 +181,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="setup-callout">
-              Boards, assignments and notifications need one more backend step: paste
-              <code> sql/06_grovestudio.sql</code> into the Supabase SQL editor and reload. Everything
-              else (spaces, notes, live co-writing) is already on.
+              Boards, assignments and notifications aren't available right now. Please try again later. Spaces, notes and live co-writing still work.
             </div>
           )}
         </div>

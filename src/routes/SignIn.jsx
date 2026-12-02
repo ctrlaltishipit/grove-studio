@@ -92,7 +92,7 @@ export default function SignIn() {
               the <a href="/privacy" target="_blank" rel="noopener">Privacy note</a>.
             </p>
             <p className="signin-fine">
-              Guest sessions live in this browser. Sign in with Google to keep your spaces for good.
+              As a guest, your sign-in lives only in this browser. If it’s cleared, you lose access to the spaces you made. Inviting a team? Continue with Google first.
             </p>
           </>
         )}

@@ -775,7 +775,7 @@ function AudioTool() {
       <SavedNote spaceId={spaceId} saved={saved} />
       {useSpeech && (
         <div style={{ fontSize: 11, color: 'var(--faint)' }}>
-          Browser-voiced audio plays live and can't be saved as a file. It downloads as a file once Gemini voices it, if quota allows.
+          Your browser will read this one aloud. It can't be saved as a file this time.
         </div>
       )}
       {!useSpeech && showScript && (
@@ -965,7 +965,7 @@ function VideoTool() {
     return (
       <>
         <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
-          A designed slide deck over {scopeLabel}, laid out by Claude and narrated for playback. View full screen or download it.
+          A designed slide deck over {scopeLabel}, laid out and narrated for playback. View full screen or download it.
         </p>
         <button className="btn btn-vio" style={{ height: 34, fontSize: 13 }} onClick={gen.run}>Generate slide deck</button>
       </>
